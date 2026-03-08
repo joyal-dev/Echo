@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Daily Journal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Daily Journal</h1>
+
+<div class="entry-form">
+  <div class="field-row">
+    <label for="entryDateTime">Date & Time</label>
+    <input id="entryDateTime" type="text" readonly>
+  </div>
+
+  <div class="field-row">
+    <label for="mood">Mood / Emotion</label>
+    <div class="mood-row">
+      <select id="mood">
+        <option value="Happy">&#128522; Happy</option>
+        <option value="Neutral">&#128528; Neutral</option>
+        <option value="Sad">&#128546; Sad</option>
+        <option value="Angry">&#128548; Angry</option>
+      </select>
+      <button type="button" id="detectMoodBtn" class="secondary" onclick="detectMoodFromText()">Detect Mood</button>
+    </div>
+    <div id="moodDetectResult" class="hint"></div>
+  </div>
+
+  <div class="field-row">
+    <label>Tags</label>
+    <div class="tag-options">
+      <label><input type="checkbox" name="tag" value="work"> Work</label>
+      <label><input type="checkbox" name="tag" value="personal"> Personal</label>
+      <label><input type="checkbox" name="tag" value="health"> Health</label>
+    </div>
+  </div>
+
+  <div class="field-row">
+    <label for="journalText">Entry</label>
+    <textarea id="journalText" placeholder="Write your thoughts..."></textarea>
+  </div>
+
+  <div class="button-row">
+    <button id="saveBtn" onclick="saveEntry()">Save Entry</button>
+    <button id="cancelBtn" class="secondary" onclick="cancelEdit()" style="display:none;">Cancel Edit</button>
+    <button id="summaryBtn" class="secondary" onclick="summarizeEntry()">Summarize</button>
+    <button id="insightsBtn" class="secondary" onclick="analyzeInsights()">AI Insights</button>
+  </div>
+
+  <div id="summaryResult" class="result"></div>
+  <div id="insightsResult" class="result"></div>
+</div>
+
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h2>Progress & Trends Dashboard</h2>
+    <div class="dashboard-controls">
+      <label for="trendRange">Range</label>
+      <select id="trendRange">
+        <option value="7">Last 7 days</option>
+        <option value="30" selected>Last 30 days</option>
+        <option value="all">All time</option>
+      </select>
+    </div>
+  </div>
+  <div id="dashboardStatus" class="hint"></div>
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h3>Mood Trend</h3>
+      <canvas id="moodTrendChart"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>Stress Levels</h3>
+      <canvas id="stressTrendChart"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>Weekly Emotion Summary</h3>
+      <canvas id="weeklyEmotionChart"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>Most Common Topics</h3>
+      <canvas id="topicsChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="history-panel">
+  <h2>Search & History</h2>
+  <div class="history-filters">
+    <input id="searchKeyword" type="text" placeholder="Search by keyword...">
+    <input id="filterDateFrom" type="date">
+    <input id="filterDateTo" type="date">
+    <select id="filterMood">
+      <option value="">All moods</option>
+      <option value="Happy">Happy</option>
+      <option value="Neutral">Neutral</option>
+      <option value="Sad">Sad</option>
+      <option value="Angry">Angry</option>
+    </select>
+    <select id="filterTag">
+      <option value="">All tags</option>
+      <option value="work">Work</option>
+      <option value="personal">Personal</option>
+      <option value="health">Health</option>
+    </select>
+    <button type="button" class="secondary" onclick="clearHistoryFilters()">Clear Filters</button>
+  </div>
+  <div id="historyStatus" class="hint"></div>
+</div>
+
+<h2>Saved Entries</h2>
+<div id="entriesList"></div>
+
+</div>
+
+<script src="https://js.puter.com/v2/"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
